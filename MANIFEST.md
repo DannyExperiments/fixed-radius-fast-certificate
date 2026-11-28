@@ -2,6 +2,7 @@
 
 These files are covered by the repository SHA-256 ledger.
 
+- `.github/workflows/lean.yml`
 - `.github/workflows/pdf.yml`
 - `.github/workflows/replay.yml`
 - `.github/workflows/verify.yml`
@@ -21,6 +22,11 @@ These files are covered by the repository SHA-256 ledger.
 - `STATUS.md`
 - `audits/public_safe_reports/LITERATURE.md`
 - `audits/public_safe_reports/MATHEMATICS.md`
+- `formalization/Q966History.lean`
+- `formalization/README.md`
+- `formalization/lake-manifest.json`
+- `formalization/lakefile.toml`
+- `formalization/lean-toolchain`
 - `paper/BUILD.md`
 - `paper/manuscript.pdf`
 - `paper/manuscript.tex`

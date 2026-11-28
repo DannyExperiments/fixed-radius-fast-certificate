@@ -1,0 +1,28 @@
+name: Partial Lean recommendation check
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recommendation:
+    name: Verify the stopped simplex recommendation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build the real simplex and history lemmas
+        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: formalization
+          auto-config: false
+          build: true
+          build-args: Q966History
+          leanchecker: true
+          use-mathlib-cache: true
+      - name: Print dependencies of the three theorems
+        working-directory: formalization
+        run: lake env lean -DwarningAsError=true Q966History.lean

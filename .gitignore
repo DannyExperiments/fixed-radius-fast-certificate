@@ -4,3 +4,5 @@
 /paper/*.fls
 /paper/*.fdb_latexmk
 __pycache__/
+
+/formalization/.lake/

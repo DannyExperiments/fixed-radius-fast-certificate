@@ -1,6 +1,7 @@
 # Premature certification under fixed-radius FAST sampling
 
-[![Repository verification](https://github.com/DannyExperiments/fixed-radius-fast-certificate/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/fixed-radius-fast-certificate/actions/workflows/verify.yml) [![Replay verification](https://github.com/DannyExperiments/fixed-radius-fast-certificate/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/fixed-radius-fast-certificate/actions/workflows/replay.yml) [![PDF build](https://github.com/DannyExperiments/fixed-radius-fast-certificate/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/fixed-radius-fast-certificate/actions/workflows/pdf.yml) [![Version DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24572903.svg)](https://doi.org/10.5281/zenodo.24572903)
+[![Repository verification](https://github.com/DannyExperiments/fixed-radius-fast-certificate/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/fixed-radius-fast-certificate/actions/workflows/verify.yml) [![Replay verification](https://github.com/DannyExperiments/fixed-radius-fast-certificate/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/fixed-radius-fast-certificate/actions/workflows/replay.yml) [![PDF build](https://github.com/DannyExperiments/fixed-radius-fast-certificate/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/fixed-radius-fast-certificate/actions/workflows/pdf.yml) [![Partial Lean recommendation check](https://github.com/DannyExperiments/fixed-radius-fast-certificate/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/fixed-radius-fast-certificate/actions/workflows/lean.yml)
+[![Version DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24572903.svg)](https://doi.org/10.5281/zenodo.24572903)
 
 For every fixed positive spherical radius and fixed optimism parameter, FAST with its published stopping boundary can certify a suboptimal action with probability at least one quarter. The example uses noiseless feedback and one constraint.
 
@@ -15,6 +16,8 @@ On the history that always plays e₁, the rule stops when its boundary per roun
 [Download the offline explorer](https://raw.githubusercontent.com/DannyExperiments/fixed-radius-fast-certificate/v1.0.0/visualization/simplex-certificate-explorer.zip) · [Explorer source](visualization/index.html) · [Worked example](proof/worked-certificate.md) · [GIF rendering source](visualization/render.py)
 
 ## Why the proof works
+
+The [partial Lean certificate](formalization/README.md) proves that a strict score lead forces every maximizing convex mixture onto one vertex and propagates that recommendation through all live rounds before stopping. The probability bound and the crossing of the stopping boundary remain in the paper.
 
 Once e₁ has been sampled, it has a ridge-score lead. For fixed sphere radius, high dimension makes the perturbation coordinates that could overcome this lead small. Along the repeated-action history the boundary shrinks relative to the feedback sum independently of dimension. The proof chooses a stopping horizon first and then a dimension and thin simplex so this history occurs with probability at least one quarter.
 
