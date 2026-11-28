@@ -21,8 +21,10 @@ jobs:
           auto-config: false
           build: true
           build-args: Q966History
-          leanchecker: true
           use-mathlib-cache: true
+      - name: Replay the compiled theorem module
+        working-directory: formalization
+        run: lake env leanchecker Q966History
       - name: Print dependencies of the three theorems
         working-directory: formalization
         run: lake env lean -DwarningAsError=true Q966History.lean
